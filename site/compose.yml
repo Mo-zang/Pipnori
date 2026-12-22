@@ -1,0 +1,14 @@
+name: pipnori
+services:
+  downloads:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    ports: ["127.0.0.1:4147:4147"]
+    volumes: ["release-cache:/srv/pipnori/cache"]
+    environment:
+      PIP_RELEASES: "1"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  release-cache: {}

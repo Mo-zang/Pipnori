@@ -1,0 +1,293 @@
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.7 system-ui,
+    sans-serif;
+  color: #483933;
+  background: #fffefa;
+  word-break: keep-all;
+}
+header {
+  border-bottom: 1px solid #eadbd2;
+  background: #fffefa;
+}
+nav,
+.inner,
+.intro {
+  width: min(1060px, 90%);
+  margin: auto;
+}
+nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 15px;
+}
+a {
+  color: #246653;
+  font-weight: 720;
+  text-underline-offset: 4px;
+}
+nav a {
+  text-decoration: none;
+  color: inherit;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font: 900 23px system-ui;
+}
+.logo img {
+  border-radius: 12px;
+}
+a:hover {
+  color: #a45247;
+}
+.cta,
+.file {
+  background: #305d50;
+  padding: 10px 19px;
+  text-decoration: none;
+  color: white;
+  border-radius: 8px;
+}
+.cta:hover,
+.file:hover {
+  background: #22483f;
+  color: white;
+}
+.hero {
+  background-color: #fff1e5;
+  background-image:
+    linear-gradient(#d5917415 1px, transparent 1px),
+    linear-gradient(90deg, #d5917415 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-bottom: 1px solid #eed9c3;
+  overflow: hidden;
+}
+.intro {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 580px;
+  position: relative;
+  padding: 138px 0 64px;
+}
+.intro h1 {
+  position: absolute;
+  top: calc(50% - 110px);
+  margin: 0;
+  font: 900 72px/1.1 system-ui;
+  color: #3b584d;
+}
+.intro p {
+  font-size: 26px;
+  line-height: 1.5;
+  font-weight: 760;
+  margin: 80px 0 0;
+}
+.desk {
+  position: relative;
+  width: 57%;
+  filter: drop-shadow(0 16px 16px #83553421);
+}
+.desk > img:first-child,
+.two img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.friend {
+  position: absolute;
+  width: 25%;
+  left: 45%;
+  bottom: 93%;
+}
+.hello {
+  position: absolute;
+  left: 69%;
+  bottom: 104%;
+  padding: 5px 12px;
+  background: #fffefa;
+  border: 1.5px solid #a97368;
+  border-radius: 18px 18px 18px 2px;
+  font-size: 14px;
+  font-weight: 670;
+  transform: rotate(4deg);
+}
+.inner {
+  padding: 68px 0;
+}
+h2 {
+  font-size: 34px;
+  line-height: 1.4;
+  margin: 0 0 22px;
+  font-weight: 830;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  gap: 10%;
+}
+.two p {
+  color: #61524e;
+  font-size: 17px;
+}
+.two img {
+  filter: drop-shadow(0 6px 9px #6e3a2d16);
+}
+.two a {
+  display: inline-block;
+  margin-top: 10px;
+}
+#download,
+#faq,
+details {
+  border-top: 1px solid #ecdfd6;
+}
+summary {
+  padding: 18px 0;
+  font-weight: 720;
+  cursor: pointer;
+}
+details p {
+  margin-top: 0;
+  max-width: 800px;
+  overflow-wrap: anywhere;
+}
+footer {
+  text-align: center;
+  padding: 28px;
+  background: #ffece4;
+  font-size: 14px;
+}
+#packages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.build {
+  border: 1px solid #ebd4c4;
+  border-radius: 8px;
+  padding: 22px;
+}
+.build:first-child {
+  background: #edf9f3;
+}
+.build h3 {
+  margin: 0 0 12px;
+}
+.file {
+  display: inline-block;
+  margin: 4px 0;
+}
+.build code {
+  display: block;
+  font-size: 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+pre {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#history a {
+  display: inline-block;
+  margin: 0 10px 10px 0;
+}
+@media (max-width: 970px) {
+  .intro h1 {
+    font-size: 54px;
+    top: calc(50% - 90px);
+  }
+  .intro p {
+    font-size: 21px;
+  }
+  .intro {
+    min-height: 480px;
+    gap: 14px;
+  }
+  .hello {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .two {
+    gap: 5%;
+  }
+}
+@media (max-width: 760px) {
+  nav {
+    height: 64px;
+    gap: 14px;
+    font-size: 13px;
+  }
+  nav a[href="#faq"] {
+    display: none;
+  }
+  .logo {
+    gap: 5px;
+    font-size: 19px;
+  }
+  .logo img {
+    width: 31px;
+  }
+  .cta {
+    padding: 8px 11px;
+  }
+  .intro {
+    display: block;
+    text-align: center;
+    padding: 36px 0 44px;
+    min-height: 0;
+  }
+  .intro h1 {
+    position: static;
+    font-size: 50px;
+  }
+  .intro p {
+    margin: 10px 0 0;
+    font-size: 19px;
+  }
+  .desk {
+    margin: 23% auto 0;
+    width: 100%;
+  }
+  .two,
+  #packages {
+    display: block;
+  }
+  .two img {
+    margin-top: 32px;
+  }
+  .inner {
+    padding: 38px 0;
+  }
+  h2 {
+    font-size: 26px;
+  }
+  .two p {
+    font-size: 15px;
+  }
+  .build {
+    margin-bottom: 10px;
+  }
+  .hello {
+    left: 68%;
+    font-size: 10px;
+  }
+  #links a {
+    display: block;
+  }
+}

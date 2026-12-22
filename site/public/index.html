@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pipnori | 데스크톱 펫과 작은 다이어리</title>
+    <meta
+      name="description"
+      content="캐릭터가 메모, 할 일, 집중 타이머를 열어 주는 무료 데스크톱 위젯. Windows와 Mac에서 인터넷 없이 사용하세요."
+    />
+    <link rel="icon" href="/pip.png" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="/releases.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="logo" href="/"
+          ><img src="pip.png" alt="" width="42" />Pipnori</a
+        ><a href="manual.html">사용 설명서</a><a href="#faq">FAQ</a
+        ><a href="#download" class="cta">다운로드 ↓</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h1>Pipnori</h1>
+          <p>내가 고른 친구와 함께 쓰는<br />바탕화면 다이어리</p>
+          <div class="desk">
+            <img
+              src="screen.png"
+              alt="Pipnori의 할 일, 빠른 메모, 집중 시간과 스티커"
+              width="620"
+              height="455"
+            />
+            <img
+              class="friend"
+              src="motion.gif"
+              alt="직접 그린 새싹 친구 Pip의 움직임"
+            /><span class="hello">오늘도 한 칸씩!</span>
+          </div>
+        </div>
+      </section>
+      <section class="guide">
+        <div class="inner two">
+          <div>
+            <h2>클릭하면 열리는<br />나만의 작은 책상</h2>
+            <p>
+              할 일을 체크하고, 떠오른 생각은 노란 메모에 적어 두세요. 집중할 땐
+              타이머만 따로 꺼낼 수 있어요.
+            </p>
+            <p>
+              사진 한 장부터 움직이는 GIF까지. 캐릭터마다 클릭 동작과 표정을
+              골라 보세요. 가입 없이 내 기기에만 저장돼요.
+            </p>
+            <a href="manual.html">캐릭터 등록 방법 보기 ↗</a>
+          </div>
+          <img
+            src="studio.png"
+            alt="캐릭터 관리 창에서 애니메이션을 고르는 모습"
+            loading="lazy"
+          />
+        </div>
+      </section>
+      <section id="download" class="inner">
+        <h2>다운로드</h2>
+        <p id="release" role="status">배포 정보 확인 중</p>
+        <div id="packages"></div>
+        <div id="history"></div>
+        <p id="links" hidden>
+          <a href="https://github.com/Mo-zang/Pipnori">GitHub 저장소 ↗</a>　<a
+            href="https://github.com/Mo-zang/Pipnori/issues/new/choose"
+            >버그 신고 · 기능 제안 ↗</a
+          >　<a href="https://github.com/Mo-zang/Pipnori/releases"
+            >모든 버전 ↗</a
+          >
+        </p>
+      </section>
+      <section id="faq" class="inner">
+        <h2>자주 묻는 질문</h2>
+        <details>
+          <summary>제 캐릭터로 바꿀 수 있나요?</summary>
+          <p>
+            캐릭터 관리에서 PNG, APNG, GIF, WebP를 추가하세요. 직접 만든
+            캐릭터는 설정과 함께 .pip으로 내보낼 수 있어요. 공유하기 전에는
+            원작자의 배포 허가를 확인하세요.
+          </p>
+        </details>
+        <details>
+          <summary>Mac에서는 어떤 파일을 받나요?</summary>
+          <p>
+            Apple 메뉴의 ‘이 Mac에 관하여’에서 칩을 확인하세요. M 시리즈는 Apple
+            Silicon, Intel은 Intel 버전입니다. Universal은 둘 다 지원해요.
+          </p>
+        </details>
+        <details>
+          <summary>보안 경고가 뜨면 어떻게 하나요?</summary>
+          <p>
+            첫 사전 빌드는 공개용 코드 서명과 공증이 없습니다. 운영체제가 실행을
+            막으면 보안 설정을 끄지 말고 서명된 배포본을 기다려 주세요.
+          </p>
+        </details>
+        <details>
+          <summary>인터넷과 계정이 필요한가요?</summary>
+          <p>
+            기본 기능은 오프라인으로 동작해요. 업데이트 조회를 선택할 때만
+            GitHub에 접속합니다. 컴퓨터를 바꿀 땐 설정에서 전체 백업을 먼저
+            만들어 주세요.
+          </p>
+        </details>
+        <details>
+          <summary>라이선스는 어떻게 되나요?</summary>
+          <p>
+            프로그램 코드는 MIT, 기본 새싹 친구 Pip은 CC0입니다. 폰트와 아이콘은
+            각 저작자의 라이선스를 따릅니다.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>Pipnori · Windows 10/11 x64 &amp; macOS</footer>
+  </body>
+</html>
