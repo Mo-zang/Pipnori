@@ -16,7 +16,7 @@ jobs:
         include:
           - os: windows-2025
             args: --win --x64
-          - os: macos-26
+          - os: macos-26-intel
             args: --mac --arm64 --x64 --universal
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
