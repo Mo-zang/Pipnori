@@ -20,13 +20,15 @@ const out = personal
     : join(profile, "screens");
 mkdirSync(out, { recursive: true });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// A hosted Mac's first Chromium frame can take much longer than a local launch.
+const readyTimeout = process.env.CI ? 60000 : 18000;
 let app;
 async function launch() {
   app = await electron.launch({
     executablePath: require("electron"),
     args: ["."],
     env: { ...process.env, PIP_TEST: profile },
-    timeout: 18000,
+    timeout: readyTimeout,
   });
   app.on("window", (p) =>
     p.on("pageerror", (e) =>
@@ -37,11 +39,13 @@ async function launch() {
 }
 async function find(k, selector) {
   const match = (p) => new URL(p.url()).searchParams.get("key")?.startsWith(k);
-  for (let i = 0; i < 140; i++) {
+  const deadline = Date.now() + readyTimeout;
+  while (Date.now() < deadline) {
     const p = app.windows().find(match);
     if (p) {
-      await p.waitForSelector(selector, { timeout: 6000 });
-      p.setDefaultTimeout(4000);
+      await p.waitForSelector(selector, { timeout: readyTimeout });
+      p.setDefaultTimeout(readyTimeout);
+      console.log("Visible window:", k);
       return p;
     }
     await wait(80);
@@ -74,14 +78,18 @@ async function test() {
         .getImageData(0, 0, 540, 540)
         .data.some((v, i) => i % 4 === 3 && v),
     null,
-    { timeout: 5000 },
+    { timeout: readyTimeout },
   );
   const a = await buddy.locator("canvas").screenshot({
     omitBackground: true,
     ...(personal ? { path: out + "/buddy.png" } : {}),
   });
-  await wait(720);
-  const b = await buddy.locator("canvas").screenshot({ omitBackground: true });
+  const deadline = Date.now() + readyTimeout;
+  let b;
+  do {
+    await wait(720);
+    b = await buddy.locator("canvas").screenshot({ omitBackground: true });
+  } while (a.equals(b) && Date.now() < deadline);
   assert(!a.equals(b), "frames did not change");
   assert.equal(
     await buddy.evaluate(
@@ -161,9 +169,16 @@ async function test() {
     await wait(500);
   }
   await studio.getByTitle("복제").click();
-  await wait(350);
+  await studio.waitForFunction(
+    () => document.querySelector("select")?.options.length === 2,
+  );
   await studio.getByTitle("복제").click();
-  await wait(400);
+  await studio.waitForFunction(
+    () => document.querySelector("select")?.options.length === 3,
+  );
+  const petsReady = Date.now() + readyTimeout;
+  while (app.windows().filter((p) => p.url().includes("key=pet_")).length < 3 &&
+    Date.now() < petsReady) await wait(100);
   assert.equal(
     app.windows().filter((p) => p.url().includes("key=pet_")).length,
     3,
@@ -204,7 +219,7 @@ async function test() {
   await help
     .frameLocator("iframe")
     .getByText("1. 처음 실행하기")
-    .waitFor({ timeout: 6000 });
+    .waitFor({ timeout: readyTimeout });
   await help.locator(".traffic button").first().click();
   if (!personal) await verifyFormats(home, buddy);
   await wait(450);
