@@ -14,6 +14,7 @@ files:
 afterPack: scripts/local-sign.cjs
 mac:
   identity: null
+  mergeASARs: false
   category: public.app-category.productivity
   icon: art/icon.png
   artifactName: Pipnori-${version}-mac-${arch}.${ext}

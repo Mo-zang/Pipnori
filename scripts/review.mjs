@@ -65,6 +65,26 @@ function walk(dir) {
     if (e.isDirectory()) walk(path);
     if (e.name !== "app.asar") continue;
     bundles++;
+    const manifest = JSON.parse(
+      asar.extractFile(path, "package.json").toString(),
+    );
+    if (
+      manifest.main !== "main.cjs" ||
+      manifest.version !== JSON.parse(readFileSync("package.json")).version
+    )
+      throw Error("Wrong application entry or version");
+    for (const key of [
+      "main.cjs",
+      "preload.cjs",
+      "index.html",
+      "ui.css",
+      "ui.js",
+      "manual.html",
+      "art/pip/default.pip",
+    ]) {
+      if (!asar.extractFile(path, key).length)
+        throw Error("Missing required file: " + key);
+    }
     for (const item of asar.listPackage(path)) {
       const name = item.replaceAll("\\", "/").replace(/^\//, "");
       if (asar.statFile(path, name).files) continue;
