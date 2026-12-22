@@ -15,7 +15,7 @@ jobs:
       matrix:
         include:
           - os: windows-2025
-            args: --win --x64 -c.toolsets.nsis=0.0.0
+            args: --win --x64
           - os: macos-15
             args: --mac --arm64 --x64 --universal
     runs-on: ${{ matrix.os }}
