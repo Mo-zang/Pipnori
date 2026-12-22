@@ -82,13 +82,15 @@ function walk(dir) {
       "manual.html",
       "art/pip/default.pip",
     ]) {
-      if (!asar.extractFile(path, key).length)
+      if (!asar.extractFile(path, join(key)).length)
         throw Error("Missing required file: " + key);
     }
     for (const item of asar.listPackage(path)) {
       const name = item.replaceAll("\\", "/").replace(/^\//, "");
-      if (asar.statFile(path, name).files) continue;
-      const bytes = asar.extractFile(path, name);
+      // ASAR follows the host path separator, unlike the portable allowlist.
+      const nativeName = join(name);
+      if (asar.statFile(path, nativeName).files) continue;
+      const bytes = asar.extractFile(path, nativeName);
       inspect(name, bytes);
       if (
         !/^(?:[A-Za-z0-9_.-]+\.(?:html|cjs|js|css|md)|LICENSE|(?:screen|studio|calc)\.png|package\.json|fonts\/[\w.-]+\.woff2|art\/(?:icon\.png|tray\.png|pip\/default\.pip))$/.test(
