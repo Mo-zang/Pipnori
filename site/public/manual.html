@@ -74,9 +74,27 @@
       <p>
         Mac의 ‘이 Mac에 관하여’에서 칩을 확인한 뒤 Apple Silicon 또는 Intel용
         DMG를 열고 앱을 응용 프로그램으로 옮기세요. Universal은 두 종류 모두
-        지원하는 형식입니다. ZIP도 압축을 풀어 앱을 옮기세요. 서명·공증되지 않은
-        파일이 차단되면 보안 설정을 끄지 말고 신뢰할 수 있는 서명본을
-        기다리세요.
+        지원하는 형식입니다. ZIP도 압축을 풀어 앱을 옮기세요.
+      </p>
+      <p>
+        공식 GitHub Releases에서 직접 받은 파일인지, 파일명과 SHA-256이
+        일치하는지 먼저 확인하세요. 체크섬은 파일 일치 여부를 보여 주며 안전을
+        보증하지는 않습니다.
+      </p>
+      <p>
+        Windows: SmartScreen의 ‘Windows의 PC 보호’가 단순히 알려지지 않은 앱
+        경고이고 출처를 신뢰한다면 ‘추가 정보’에서 이름을 확인하고 ‘실행’이
+        표시될 때만 선택하세요.
+      </p>
+      <p>
+        Mac: 응용 프로그램으로 옮겨 한 번 열어 본 뒤, 개발자를 확인할 수 없다는
+        경고만 나왔다면 ‘시스템 설정 → 개인정보 보호 및 보안’에서 해당 앱의
+        ‘그래도 열기’(또는 ‘확인 없이 열기’)를 선택하고 인증하세요.
+      </p>
+      <p>
+        악성코드·손상 경고, 해시 불일치, 조직 정책 또는 허용 버튼이 없는
+        경우에는 실행하지 마세요. 공식 파일을 다시 확인하고 관리자에게
+        문의하거나 서명본을 기다리세요. 보안 기능은 끄지 마세요.
       </p>
     </section>
     <section lang="en">
@@ -85,8 +103,19 @@
       double-click it, or extract the ZIP first. Choose whether to launch at
       sign-in. On macOS, check About This Mac, open the matching DMG (or
       Universal) and drag Pipnori into Applications. Extract ZIPs before moving
-      the app. Never disable security checks. If blocked, wait for a verified
-      signed release.
+      the app.
+      <p>
+        Use only official GitHub Releases. Check the filename and SHA-256 first;
+        a match does not prove safety. Windows: only for an unknown-app
+        reputation warning from SmartScreen, if you trust the source, select
+        More info and check the file before choosing Run anyway if offered. Mac:
+        move the app to Applications and try opening once. Only for an
+        unidentified-developer warning, use System Settings → Privacy & Security
+        → Open Anyway for this app and authenticate. Stop on malware, damage,
+        checksum mismatch, enforced policy or no allow option. Check the
+        download, ask your administrator or wait for a signed release. Never
+        turn protections off.
+      </p>
     </section>
     <img src="screen.png" alt="Pipnori main window" />
     <section lang="ko">
@@ -112,6 +141,20 @@
       out a panel with the arrow or Tools. Drag the title to move, edges to
       resize. In Calculator, 5 then 000 enters 5000.
     </section>
+    <p lang="ko">
+      캐릭터 관리에서 URL을 누르고 공개 HTTPS 이미지 원본 주소를 붙여넣으세요.
+      ‘가져오기’로 미리 본 뒤 ‘새 친구 추가’ 또는 선택한 동작의 ‘교체 → 적용’을
+      고릅니다. 다운로드할 때 해당 이미지 서버에 IP와 요청 주소가 전달됩니다.
+      원본 URL은 보관하지 않고 이미지 파일만 로컬에 저장합니다.
+      로그인·리디렉션이 필요한 링크는 파일로 등록하세요.
+    </p>
+    <p lang="en">
+      Select URL in the editor, paste a public HTTPS image link, then Fetch.
+      Preview and add a new friend or replace the selected motion and Apply.
+      This sends your IP and the requested path to that image host once. Only
+      the file is stored; the original URL is not retained. Use a local file for
+      redirects or login-only links.
+    </p>
     <img src="studio.png" alt="Character editor" />
     <section lang="ko">
       <h2>3. 친구 꾸미기</h2>

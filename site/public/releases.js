@@ -1,3 +1,7 @@
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#install")
+    document.getElementById("install").open = true;
+});
 const get = (id) => document.getElementById(id);
 function add(parent, tag, label, cls = "") {
   const el = document.createElement(tag);
