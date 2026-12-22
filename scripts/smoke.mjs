@@ -76,12 +76,10 @@ async function test() {
     null,
     { timeout: 5000 },
   );
-  const a = await buddy
-    .locator("canvas")
-    .screenshot({
-      omitBackground: true,
-      ...(personal ? { path: out + "/buddy.png" } : {}),
-    });
+  const a = await buddy.locator("canvas").screenshot({
+    omitBackground: true,
+    ...(personal ? { path: out + "/buddy.png" } : {}),
+  });
   await wait(720);
   const b = await buddy.locator("canvas").screenshot({ omitBackground: true });
   assert(!a.equals(b), "frames did not change");
@@ -138,6 +136,30 @@ async function test() {
   const studio = await find("studio", ".studio");
   await wait(470);
   await studio.screenshot({ path: out + "/studio.png", omitBackground: true });
+  if (process.argv.includes("--url")) {
+    await studio.getByTitle("이미지 URL").click();
+    const modal = studio.getByRole("dialog");
+    await modal
+      .getByLabel("HTTPS URL")
+      .fill(
+        "https://raw.githubusercontent.com/Mo-zang/Pipnori/main/site/public/motion.gif",
+      );
+    await modal.getByRole("button", { name: "가져오기" }).click();
+    await modal.locator("canvas").waitFor({ timeout: 15000 });
+    await modal.getByRole("button", { name: "새 친구 추가" }).click();
+    await studio.waitForFunction(
+      () => document.querySelector("select")?.options.length === 2,
+    );
+    const { state } = await studio.evaluate(() => window.pip.call("read"));
+    assert(state.pets[1].clips.idle.file.endsWith(".gif"));
+    assert(!JSON.stringify(state).includes("raw.githubusercontent.com"));
+    console.log("HTTPS GIF preview and local-only import passed");
+    await studio.evaluate(async () => {
+      const { state } = await window.pip.call("read");
+      await window.pip.call("pets", state.pets.slice(0, 1));
+    });
+    await wait(500);
+  }
   await studio.getByTitle("복제").click();
   await wait(350);
   await studio.getByTitle("복제").click();

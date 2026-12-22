@@ -1,4 +1,6 @@
 import fs from "node:fs";
+// Electron resolves its runtime lazily on fresh CI runners.
+import "electron";
 const load = (file) => fs.readFileSync(file, "utf8");
 const { packages: p } = JSON.parse(load("package-lock.json"));
 let out =

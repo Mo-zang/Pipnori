@@ -12,6 +12,7 @@ import {
   Check,
   FileImage,
   FolderOpen,
+  Link2,
 } from "lucide-react";
 import {
   motions,
@@ -96,6 +97,15 @@ export function Studio() {
   const [pos, index] = useState(0),
     [draft, edit] = useState<Pet>(),
     [motion, select] = useState<Motion>("idle");
+  const [url, link] = useState<string>(),
+    [loading, wait] = useState(false),
+    [remote, preview] = useState(""),
+    [problem, error] = useState(false);
+  function showLink(value = "") {
+    link(value);
+    preview("");
+    error(false);
+  }
   const current = s.pets[pos] || s.pets[0],
     p = draft || current,
     clip = p.clips[motion];
@@ -135,6 +145,17 @@ export function Studio() {
   async function drop(e: React.DragEvent) {
     e.preventDefault();
     const fs = Array.from(e.dataTransfer.files);
+    const uri = (
+      e.dataTransfer.getData("text/uri-list") ||
+      e.dataTransfer.getData("text/plain")
+    )
+      .trim()
+      .split(/\r?\n/)
+      .find((s) => s.startsWith("https://"));
+    if (uri && !fs.length) {
+      showLink(uri);
+      return;
+    }
     if (!fs.length || fs.length > 8 || fs.some((f) => f.size > 8388608)) {
       toast(l("한 파일당 최대 8MB", "Max 8 MB per image"));
       return;
@@ -160,7 +181,113 @@ export function Studio() {
     </label>
   );
   return (
-    <div className="studio grow">
+    <div
+      className="studio grow"
+      onPaste={(e) => {
+        if ((e.target as HTMLElement).matches("input, textarea")) return;
+        const val = e.clipboardData.getData("text/plain").trim();
+        if (val.startsWith("https://")) showLink(val);
+      }}
+    >
+      {url !== undefined && (
+        <div className="shade">
+          <form
+            role="dialog"
+            aria-label={l("이미지 URL", "Image URL")}
+            className="dialog"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (loading || remote) return;
+              wait(true);
+              error(false);
+              try {
+                preview(await window.pip.call("urlImage", url.trim()));
+              } catch {
+                error(true);
+              } finally {
+                wait(false);
+              }
+            }}
+          >
+            <h3>
+              <Link2 size={18} />
+              {l("이미지 URL", "Image URL")}
+            </h3>
+            <input
+              autoFocus
+              type="url"
+              required
+              maxLength={2048}
+              aria-label="HTTPS URL"
+              placeholder="https://…"
+              value={url}
+              disabled={loading}
+              onChange={(e) => showLink(e.target.value)}
+            />
+            <small>
+              {l(
+                "가져오기를 누르면 해당 사이트에 한 번 접속해요. 공개 HTTPS 이미지 · 최대 8 MiB",
+                "Fetch contacts the image host once. Public HTTPS images up to 8 MiB.",
+              )}
+            </small>
+            {problem && (
+              <p role="alert">
+                {l(
+                  "이미지를 받지 못했어요. 웹페이지가 아닌 이미지 원본 주소인지 확인해 주세요.",
+                  "Could not load. Use a direct image URL, not a web page.",
+                )}
+              </p>
+            )}
+            {remote && (
+              <div className="checker">
+                <Frames clip={basic(remote)} />
+              </div>
+            )}
+            <div className="line">
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => link(undefined)}
+              >
+                {l("취소", "Cancel")}
+              </button>
+              <span className="space" />
+              {remote ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      assign(remote);
+                      link(undefined);
+                    }}
+                  >
+                    {t(motion)} · {l("교체", "Replace")}
+                  </button>
+                  <button
+                    className="pink"
+                    type="button"
+                    disabled={s.pets.length >= 8}
+                    onClick={async () => {
+                      await add([remote]);
+                      link(undefined);
+                    }}
+                  >
+                    {l("새 친구 추가", "Add friend")}
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={!url.trim() || loading}
+                  className="pink"
+                >
+                  {loading ? l("확인 중", "Loading") : l("가져오기", "Fetch")}
+                </button>
+              )}
+            </div>
+          </form>
+        </div>
+      )}
       <div className="line wrap">
         <select
           className="space"
@@ -181,6 +308,13 @@ export function Studio() {
         <button className="pink" onClick={async () => add(await call("pick"))}>
           <Plus size={15} />
           {l("이미지 추가", "Add images")}
+        </button>
+        <button
+          className="pink"
+          onClick={() => showLink()}
+          title={l("이미지 URL", "Image URL")}
+        >
+          <Link2 size={15} /> URL
         </button>
         <Preview type="pack" on={() => edit(undefined)} />
         <Btn

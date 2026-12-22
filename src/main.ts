@@ -36,6 +36,7 @@ import {
   settings,
 } from "./model";
 import { Storage, bounded } from "./storage";
+import { downloadImage } from "./download";
 import { MB, MAX, unpack } from "./pack";
 import { onMac, startup, primaryArea, platform } from "./platform";
 import { z } from "zod";
@@ -381,12 +382,10 @@ function timer() {
   const t = state.timer;
   if (!t.end || t.end > Date.now()) return;
   if (!t.rest)
-    state.worklog = state.worklog
-      .slice(-19999)
-      .concat({
-        date: day(new Date(t.end)),
-        minutes: Math.max(1, Math.round(t.duration / 60)),
-      });
+    state.worklog = state.worklog.slice(-19999).concat({
+      date: day(new Date(t.end)),
+      minutes: Math.max(1, Math.round(t.duration / 60)),
+    });
   const secs = 60 * (t.rest ? state.prefs.work : state.prefs.rest);
   state.timer = { rest: !t.rest, end: 0, left: secs, duration: secs };
   sync();
@@ -692,6 +691,15 @@ async function request(w: BrowserWindow, key: string, op: string, v: any) {
         ],
       });
       return filePaths.slice(0, 8).map((f) => stage(bounded(f, 8 * MB)));
+    }
+    case "urlImage": {
+      if (key !== "studio" || busy) throw Error();
+      busy = true;
+      try {
+        return stage(await downloadImage(v));
+      } finally {
+        busy = false;
+      }
     }
     case "dropImage":
       if (v instanceof Uint8Array) return stage(Buffer.from(v));

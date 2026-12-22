@@ -602,6 +602,9 @@ input[type="range"] {
   color: #574044;
   border: 1px solid #0002;
 }
+.studio .shade {
+  z-index: 10;
+}
 .shade {
   inset: 0;
   position: absolute;
