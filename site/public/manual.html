@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'; base-uri 'none'"
+  />
+  <title>Pipnori · 사용 설명서 / User guide</title>
+  <style>
+    body {
+      max-width: 710px;
+      margin: auto;
+      padding: 16px 5%;
+      font:
+        15px/1.8 system-ui,
+        sans-serif;
+      color: #413538;
+      background: #fffcf8;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    h2 {
+      margin: 32px 0 5px;
+      font-size: 20px;
+      color: #326456;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      max-width: 538px;
+      margin: 20px auto;
+    }
+    a {
+      color: #375e4b;
+    }
+    p {
+      margin: 6px 0;
+    }
+    html[lang="en"] :lang(ko),
+    html[lang="ko"] [lang="en"] {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #342e30;
+        color: #fff7eb;
+      }
+      h2,
+      a {
+        color: #a2e7c7;
+      }
+    }
+  </style>
+  <script src="language.js" defer></script>
+  <body>
+    <a href="?lang=ko">한국어</a> · <a href="?lang=en">English</a>
+    <h1>
+      Pipnori · <span lang="ko">사용 설명서</span
+      ><span lang="en">User guide</span>
+    </h1>
+    <section lang="ko">
+      <h2>1. 처음 실행하기</h2>
+      <p>
+        Windows 10/11 x64에서는 EXE를 보관할 폴더에 놓고 두 번 클릭하세요. ZIP은
+        먼저 모두 풀고 Pipnori.exe를 여세요. 처음에는 로그인 시 자동 실행할지
+        묻습니다. 원하지 않으면 ‘자동 실행 안 함’을 선택하세요.
+      </p>
+      <p>
+        Mac의 ‘이 Mac에 관하여’에서 칩을 확인한 뒤 Apple Silicon 또는 Intel용
+        DMG를 열고 앱을 응용 프로그램으로 옮기세요. Universal은 두 종류 모두
+        지원하는 형식입니다. ZIP도 압축을 풀어 앱을 옮기세요. 서명·공증되지 않은
+        파일이 차단되면 보안 설정을 끄지 말고 신뢰할 수 있는 서명본을
+        기다리세요.
+      </p>
+    </section>
+    <section lang="en">
+      <h2>1. Get started</h2>
+      Windows 10/11 x64: keep the portable EXE in a stable folder and
+      double-click it, or extract the ZIP first. Choose whether to launch at
+      sign-in. On macOS, check About This Mac, open the matching DMG (or
+      Universal) and drag Pipnori into Applications. Extract ZIPs before moving
+      the app. Never disable security checks. If blocked, wait for a verified
+      signed release.
+    </section>
+    <img src="screen.png" alt="Pipnori main window" />
+    <section lang="ko">
+      <h2>2. 오늘의 책상</h2>
+      <p>
+        ‘할 일 추가’로 날짜, 반복, 우선순위를 선택하세요. 점 여섯 개를 끌어
+        순서를 바꾸고 네모를 누르면 완료됩니다. 빠른 메모는 자동 저장돼요.
+        메모장 탭에서 메모를 검색하거나 색을 바꾸고 고정하세요.
+      </p>
+      <p>
+        하단 재생 버튼은 집중을 시작하고, 다시 누르면 일시 정지합니다. 타이머
+        탭에서 시간을 변경하고 집중과 휴식을 전환하세요. 도구 모음의 항목이나 탭
+        오른쪽 위의 화살표로 별도 창을 여세요. 제목 표시줄로 이동하고 창
+        테두리를 끌어 크기를 바꿉니다. 계산기에서 5 다음 000을 누르면
+        5000이에요.
+      </p>
+    </section>
+    <section lang="en">
+      <h2>2. Your desk</h2>
+      Add dated tasks with priority and repeats. Drag the dotted handle to
+      reorder. Quick notes save automatically. Search, pin and recolor in Notes.
+      Start or pause in the footer; set focus and break minutes in Timer. Pop
+      out a panel with the arrow or Tools. Drag the title to move, edges to
+      resize. In Calculator, 5 then 000 enters 5000.
+    </section>
+    <img src="studio.png" alt="Character editor" />
+    <section lang="ko">
+      <h2>3. 친구 꾸미기</h2>
+      <p>
+        오른쪽 위 캐릭터 아이콘에서 ‘이미지 추가’를 누르세요. PNG, GIF, APNG,
+        WebP를 한 장당 8 MiB 이하, 최대 419만 화소로 준비하면 됩니다. 전체
+        8명까지 함께할 수 있어요. 동작을 고른 뒤 체크무늬 영역에 이미지 한 장을
+        놓으면 해당 동작만 바뀝니다. 여러 장을 놓으면 새 친구들로 추가됩니다.
+      </p>
+      <p>
+        GIF 등은 시트 열과 행을 1로 두세요. 스프라이트만 칸 수와 프레임 시간을
+        지정하세요. 반복 0은 원본 기준이고 선택 가중치 0은 무작위 선택에서
+        제외됩니다. 클릭·더블클릭·우클릭과 응원 문구를 정하고 ‘적용’을 누르세요.
+        친구는 마우스로 끌어서 옮길 수 있어요.
+      </p>
+      <p>
+        ‘전체 팩 내보내기’ 또는 ‘한 명 내보내기’로 .pip 파일을 저장하세요. ‘팩
+        열기’에서 미리 보고 확인하면 추가됩니다. 다른 사람에게는 공유 권한이
+        있는 이미지만 보내세요.
+      </p>
+    </section>
+    <section lang="en">
+      <h2>3. Friends</h2>
+      Open the pet editor and add PNG, GIF, APNG or WebP, up to 8 MiB and 4 MP
+      per file, eight pets total. Drop one image on the checkerboard to replace
+      a selected motion, several to add friends. Leave grid dimensions at 1 for
+      GIFs. Set columns, rows and frame time for sprite sheets. Zero loops
+      follows the file; zero weight excludes automatic selection. Assign click,
+      double-click and right-click, then Apply. Drag a pet to move it. Export
+      all or selected to .pip. Preview imports with Open pack. Share only
+      authorized images.
+    </section>
+    <section lang="ko">
+      <h2>4. 설정과 안전한 이전</h2>
+      <p>
+        톱니바퀴에서 언어, 테마, 로그인 시 실행을 변경하세요. 사라졌거나
+        클릭되지 않으면 트레이 또는 메뉴 막대에서 ‘모두 복구’를 선택하거나
+        Ctrl(맥은 Command) + Shift + F8을 누르세요.
+      </p>
+      <p>
+        ‘설정 내보내기’와 ‘설정 가져오기’로 화면과 타이머 설정만 옮길 수 있어요.
+        시작 프로그램과 업데이트 확인은 기기마다 직접 선택하세요. 설정의 ‘전체
+        백업’으로 개인 ZIP을 안전한 곳에 저장하세요. 다른 기기에서 ‘복원’하면
+        현재 데이터가 교체됩니다. 백업은 암호화되지 않으니 타인에게 보내지
+        마세요. ‘업데이트 확인’은 GitHub에 연결하며, 설치하려면 완전히 종료한 뒤
+        새 파일로 교체하세요.
+      </p>
+      <p>
+        창만 닫아도 트레이에 남아요. 삭제 전 로그인 시 실행을 해제하고 ‘완전
+        종료’한 뒤 앱을 지우세요. 데이터까지 없애려면 백업을 확인한 뒤 Windows는
+        %APPDATA%의 Pipnori 폴더, Mac은 Finder의 ‘폴더로 이동’에서
+        ~/Library/Application Support/Pipnori 폴더만 삭제하세요. 열리지 않으면
+        중복 실행, 압축 해제, 운영체제와 CPU 종류를 확인하세요. 저장 오류가 나면
+        폴더를 먼저 보존하세요.
+      </p>
+    </section>
+    <section lang="en">
+      <h2>4. Settings and recovery</h2>
+      Change language, theme or launch at login in Settings. Recover pets via
+      the tray/menu bar or Ctrl (Mac: Command) + Shift + F8. Back up to a
+      private ZIP before restoring: restore replaces data and backups are not
+      encrypted. Checking updates contacts GitHub. Quit fully before replacing
+      the app. For removal turn off login startup, quit from the tray and delete
+      the app. Only after backing up, remove the Pipnori folder in %APPDATA% or
+      ~/Library/Application Support to erase your data. Check for a running
+      instance, extraction, CPU and OS if launch fails.
+    </section>
+  </body>
+</html>

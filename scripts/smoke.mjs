@@ -1,0 +1,202 @@
+import { _electron as electron } from "playwright-core";
+import assert from "node:assert/strict";
+import { verifyFormats } from "./verify-formats.mjs";
+import { mkdtempSync, copyFileSync, mkdirSync, existsSync } from "node:fs";
+import { tmpdir, homedir } from "node:os";
+import { join } from "node:path";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url),
+  profile = mkdtempSync(join(tmpdir(), "pip-check-"));
+const personal = process.argv.includes("--personal");
+if (personal)
+  copyFileSync(
+    join(homedir(), "Library/Application Support/Pipnori/first.pip"),
+    join(profile, "first.pip"),
+  );
+const out = personal
+  ? ".private"
+  : process.argv.includes("--screens")
+    ? "site/public"
+    : join(profile, "screens");
+mkdirSync(out, { recursive: true });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let app;
+async function launch() {
+  app = await electron.launch({
+    executablePath: require("electron"),
+    args: ["."],
+    env: { ...process.env, PIP_TEST: profile },
+    timeout: 18000,
+  });
+  app.on("window", (p) =>
+    p.on("pageerror", (e) =>
+      console.log("renderer error", e.message.slice(0, 120)),
+    ),
+  );
+  return find("home", "main");
+}
+async function find(k, selector) {
+  const match = (p) => new URL(p.url()).searchParams.get("key")?.startsWith(k);
+  for (let i = 0; i < 140; i++) {
+    const p = app.windows().find(match);
+    if (p) {
+      await p.waitForSelector(selector, { timeout: 6000 });
+      p.setDefaultTimeout(4000);
+      return p;
+    }
+    await wait(80);
+  }
+  throw Error("Window not found: " + k);
+}
+async function stats() {
+  await app.evaluate(({ app }) => app.getAppMetrics().length);
+  await wait(2200);
+  const r = await app.evaluate(({ app }) =>
+    app
+      .getAppMetrics()
+      .map((x) => [x.cpu.percentCPUUsage, x.memory.workingSetSize]),
+  );
+  console.log(
+    "processes, CPU % sum, working set MiB sum",
+    r.length,
+    +r.reduce((n, x) => n + x[0], 0).toFixed(2),
+    Math.round(r.reduce((n, x) => n + x[1], 0) / 1024),
+  );
+}
+async function test() {
+  let home = await launch();
+  const buddy = await find("pet_", "canvas");
+  await buddy.waitForFunction(
+    () =>
+      document
+        .querySelector("canvas")
+        ?.getContext("2d")
+        .getImageData(0, 0, 540, 540)
+        .data.some((v, i) => i % 4 === 3 && v),
+    null,
+    { timeout: 5000 },
+  );
+  const a = await buddy
+    .locator("canvas")
+    .screenshot({
+      omitBackground: true,
+      ...(personal ? { path: out + "/buddy.png" } : {}),
+    });
+  await wait(720);
+  const b = await buddy.locator("canvas").screenshot({ omitBackground: true });
+  assert(!a.equals(b), "frames did not change");
+  assert.equal(
+    await buddy.evaluate(
+      () =>
+        document
+          .querySelector("canvas")
+          .getContext("2d")
+          .getImageData(0, 0, 1, 1).data[3],
+    ),
+    0,
+  );
+  if (process.argv.includes("--formats")) {
+    await verifyFormats(home, buddy);
+    return;
+  }
+  await home.evaluate(() => window.pip.call("prefs", { pause: true }));
+  const add = home.getByRole("button", { name: "할 일 추가" });
+  for (const text of [
+    "물 한 잔 마시기",
+    "오전 회의 자료 정리",
+    "친구에게 생일 카드 쓰기",
+    "저녁 산책 30분",
+  ]) {
+    await add.click();
+    await home.getByLabel("할 일 내용").fill(text);
+    await home.getByRole("button", { name: "저장", exact: true }).click();
+  }
+  await home.getByRole("checkbox").first().click();
+  const note =
+    "오늘의 작은 약속\\n\\n오후 2시 팀 미팅\\n산책길에 꽃집 들르기 ♡".replaceAll(
+      "\\n",
+      "\n",
+    );
+  await home.locator("textarea").fill(note);
+  await home.locator("textarea").blur();
+  await home.mouse.move(2, 3);
+  await wait(450);
+  await home.screenshot({ path: out + "/screen.png", omitBackground: true });
+  await home.evaluate(() => window.pip.call("prefs", { pause: false }));
+  await stats();
+  await buddy.mouse.click(61, 62);
+  const tasks = await find("tasks", ".tasks");
+  assert.equal(await tasks.locator(".todo").count(), 4);
+  await tasks.locator(".traffic button").first().click();
+  await buddy.mouse.move(64, 60);
+  await buddy.mouse.down();
+  await buddy.mouse.move(86, 75, { steps: 5 });
+  await buddy.mouse.up();
+  await wait(360);
+  assert(!app.windows().some((p) => p.url().endsWith("key=tasks")));
+  await home.getByTitle("캐릭터 관리").click();
+  const studio = await find("studio", ".studio");
+  await wait(470);
+  await studio.screenshot({ path: out + "/studio.png", omitBackground: true });
+  await studio.getByTitle("복제").click();
+  await wait(350);
+  await studio.getByTitle("복제").click();
+  await wait(400);
+  assert.equal(
+    app.windows().filter((p) => p.url().includes("key=pet_")).length,
+    3,
+  );
+  await studio.locator(".traffic button").first().click();
+  await stats();
+  for (const [k, selector] of Object.entries({
+    notes: ".notes",
+    timer: ".timer",
+    calendar: ".month",
+    clock: ".clock",
+    calc: ".calc",
+    watch: ".clock",
+    day: "input[type=date]",
+    settings: ".preferences",
+  })) {
+    await home.evaluate((k) => window.pip.call("open", k), k);
+    const w = await find(k, selector);
+    if (k === "calc") {
+      for (const n of ["000", "5", "000", "+", "1", ".", "000", "="])
+        await w.getByRole("button", { name: n, exact: true }).click();
+      assert.equal(
+        (await w.locator(".calc output").innerText()).trim(),
+        "5001",
+      );
+      await w.screenshot({ path: out + "/calc.png", omitBackground: true });
+    }
+    if (k === "timer") {
+      await w.locator(".start").click();
+      await wait(1100);
+      await w.locator(".start").click();
+      assert(!(await w.locator("strong").last().innerText()).includes("25:00"));
+    }
+    await w.locator(".traffic button").first().click();
+  }
+  await home.evaluate(() => window.pip.call("open", "help"));
+  const help = await find("help", "iframe");
+  await help
+    .frameLocator("iframe")
+    .getByText("1. 처음 실행하기")
+    .waitFor({ timeout: 6000 });
+  await help.locator(".traffic button").first().click();
+  if (!personal) await verifyFormats(home, buddy);
+  await wait(450);
+  await app.close();
+  home = await launch();
+  assert.equal(await home.locator("textarea").inputValue(), note);
+  assert.equal(await home.locator(".todo.done").count(), 1);
+  assert(existsSync(join(profile, "desk.json")));
+  console.log(
+    "UI smoke passed: animated alpha, click, drag, widgets, timer, 3 friends, persistence",
+  );
+}
+try {
+  await test();
+} finally {
+  if (app) await app.close().catch(() => {});
+}
