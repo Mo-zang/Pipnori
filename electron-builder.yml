@@ -1,0 +1,28 @@
+appId: kr.mo-zang.etc.pipnori
+productName: Pipnori
+electronVersion: 45.8.2
+directories:
+  app: dist
+  output: release
+asar: true
+npmRebuild: false
+toolsets:
+  nsis: "1.2.1"
+files:
+  - "**/*"
+  - "!node_modules/**"
+afterPack: scripts/local-sign.cjs
+mac:
+  identity: null
+  category: public.app-category.productivity
+  icon: art/icon.png
+  artifactName: Pipnori-${version}-mac-${arch}.${ext}
+  target: [dmg, zip]
+win:
+  icon: art/icon.ico
+  target: [portable, zip]
+  artifactName: Pipnori-${version}-win-${arch}.${ext}
+  requestedExecutionLevel: asInvoker
+portable:
+  requestExecutionLevel: user
+publish: null
