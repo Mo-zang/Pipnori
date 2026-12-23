@@ -19,6 +19,7 @@ const out = personal
     ? "site/public"
     : join(profile, "screens");
 mkdirSync(out, { recursive: true });
+if (!process.env.CI) console.log("Screenshots:", out);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // A hosted Mac's first Chromium frame can take much longer than a local launch.
 const readyTimeout = process.env.CI ? 60000 : 18000;
@@ -197,6 +198,31 @@ async function test() {
   })) {
     await home.evaluate((k) => window.pip.call("open", k), k);
     const w = await find(k, selector);
+    if (k === "calendar") {
+      await w.locator("input[type=date]").fill("2027-02-01");
+      await w.locator('.month button[aria-label^="2027-02-09"]').click();
+      const holiday = w.getByRole("status").filter({ hasText: "대체공휴일" });
+      await holiday.waitFor();
+      assert.match(await holiday.innerText(), /설날/);
+      assert.ok(await w.locator(".month").evaluate((grid) =>
+        grid.parentElement.scrollHeight <= grid.parentElement.clientHeight + 1
+      ), "Calendar controls should fit before adding events");
+      await w.mouse.move(2, 3);
+      await w.screenshot({ path: out + "/calendar.png", omitBackground: true });
+      await w.getByTitle("다음 달").click();
+      await w.locator('.month button[aria-label="2027-03-01 삼일절"]').waitFor();
+      await w.getByTitle("이전 달").click();
+      await w.locator('.month button[aria-label="2027-02-07 설날"]').click();
+      await w.getByPlaceholder("일정").fill("가족 식사");
+      await w.getByPlaceholder("일정").press("Enter");
+      await w.getByText("가족 식사", { exact: true }).waitFor();
+      await w.evaluate(() => window.pip.call("prefs", { dark: true, lang: "en" }));
+      await w.locator('main[data-theme="dark"] .month button[title="Seollal"]').waitFor();
+      await w.screenshot({ path: out + "/calendar-dark.png", omitBackground: true });
+      await w.evaluate(() => window.pip.call("prefs", { dark: false, lang: "ko" }));
+      await w.getByTitle("이전 달").waitFor();
+      console.log("Calendar: holiday, event, navigation and English dark theme passed");
+    }
     if (k === "calc") {
       for (const n of ["000", "5", "000", "+", "1", ".", "000", "="])
         await w.getByRole("button", { name: n, exact: true }).click();
@@ -205,6 +231,22 @@ async function test() {
         "5001",
       );
       await w.screenshot({ path: out + "/calc.png", omitBackground: true });
+      const keys = async (list, expected) => {
+        for (const key of list) await w.keyboard.press(key);
+        assert.equal((await w.locator(".calc output").innerText()).trim(), expected, list.join(" "));
+      };
+      await keys(["Escape", "1", "2", "9", "Backspace", "+", "3", "Enter"], "15");
+      await keys(["*", "2", "=", "/", "4", "Enter"], "7.5");
+      await keys(["-", "0", ",", "5", "Enter"], "7");
+      await keys(["Delete", "8", "0", "%", "Control+c"], "0.8");
+      await keys(["c", "3", "x", "3", "Enter"], "9");
+      // Playwright's US layout sends End for Numpad1 and 1 for Shift+Numpad1.
+      await keys(["Numpad1"], "9");
+      await keys(["NumpadAdd", "Shift+Numpad1", "NumpadEnter"], "10");
+      await w.keyboard.press("+");
+      await w.getByRole("button", { name: "5", exact: true }).click();
+      await keys(["Enter"], "15");
+      console.log("Calculator: keyboard, number pad and mixed clicks passed");
     }
     if (k === "timer") {
       await w.locator(".start").click();

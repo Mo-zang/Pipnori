@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import {
   Plus,
   Trash2,
@@ -710,6 +710,21 @@ function Time({ watch }: { watch: boolean }) {
     </div>
   );
 }
+const calculatorKeys = new Map([
+  ["-", "−"],
+  ["*", "×"],
+  ["x", "×"],
+  ["X", "×"],
+  ["/", "÷"],
+  [",", "."],
+  ["Enter", "="],
+  ["Backspace", "⌫"],
+  ["Escape", "C"],
+  ["Delete", "C"],
+  ["Clear", "C"],
+  ["c", "C"],
+]);
+
 function Calc() {
   const [value, show] = useState("0"),
     [a, set] = useState(0),
@@ -743,9 +758,13 @@ function Calc() {
       return;
     }
     if (k === "⌫") {
-      show(value.slice(0, -1) || "0");
+      if (fresh && op) return;
+      const part = value.slice(0, -1);
+      show(part && Number.isFinite(+part) ? part : "0");
+      reset(false);
       return;
     }
+    if (value === "Error") return;
     if (k === "±" || k === "%") {
       show(String(+value * (k === "±" ? -1 : 0.01)));
       return;
@@ -774,6 +793,35 @@ function Calc() {
     choose(k === "=" ? "" : k);
     reset(true);
   }
+  const press = useEffectEvent((event: KeyboardEvent) => {
+    const { key, target } = event;
+    if (
+      event.defaultPrevented ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.isComposing
+    )
+      return;
+    if (
+      target instanceof HTMLElement &&
+      (target.isContentEditable ||
+        target.closest("input,textarea,select") ||
+        (key === "Enter" && target.closest("header button")))
+    )
+      return;
+
+    // Use key, not code: NumLock-off navigation and system shortcuts stay native.
+    const k = /^[0-9.+%=C]$/.test(key) ? key : calculatorKeys.get(key);
+    if (!k) return;
+    // Enter must not also click the previously focused digit.
+    event.preventDefault();
+    if (!event.repeat || k === "⌫" || /^\d$/.test(k)) tap(k);
+  });
+  useEffect(() => {
+    window.addEventListener("keydown", press);
+    return () => window.removeEventListener("keydown", press);
+  }, []);
   return (
     <div className="calc">
       <div className="display">

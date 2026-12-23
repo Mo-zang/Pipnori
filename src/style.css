@@ -664,13 +664,13 @@ input[type="number"] {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   text-align: center;
-  margin: 8px 0;
+  margin: 6px 0;
   gap: 1px 2px;
   font-variant-numeric: tabular-nums;
 }
 .month button {
   font-size: 13px;
-  height: 34px;
+  height: 32px;
   flex-direction: column;
   padding: 1px;
   line-height: 16px;
