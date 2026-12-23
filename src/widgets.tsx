@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Plus,
   Trash2,
@@ -35,6 +35,7 @@ import {
 import { colors, day, delta, occurs, plus, type Task } from "./model";
 import { Btn, clock, uid, useDesk } from "./common";
 import { call } from "./frames";
+import { koreanHolidays } from "./holidays";
 function useNow(ms = 1000) {
   const [now, set] = useState(Date.now);
   useEffect(() => {
@@ -519,6 +520,17 @@ function Calendar({ dd = false }: { dd?: boolean }) {
     [id, select] = useState("");
   const month = date.slice(0, 7) + "-01",
     start = plus(month, -new Date(month + "T12:00:00").getDay());
+  const firstYear = +start.slice(0, 4),
+    lastYear = +plus(start, 41).slice(0, 4);
+  const holidays = useMemo(() => {
+    if (dd) return new Map<string, never>();
+    const days = koreanHolidays(firstYear);
+    if (firstYear !== lastYear)
+      for (const [date, holiday] of koreanHolidays(lastYear))
+        days.set(date, holiday);
+    return days;
+  }, [dd, firstYear, lastYear]);
+  const selected = holidays.get(date);
   function move(dir: number) {
     const a = new Date(month + "T12:00:00");
     a.setMonth(a.getMonth() + dir);
@@ -527,13 +539,21 @@ function Calendar({ dd = false }: { dd?: boolean }) {
   return (
     <div className="scroll">
       <div className="line">
-        <Btn icon={ChevronLeft} title="−" on={() => move(-1)} />
+        <Btn
+          icon={ChevronLeft}
+          title={l("이전 달", "Previous month")}
+          on={() => move(-1)}
+        />
         <input
           type="date"
           value={date}
           onChange={(e) => set(e.target.value || day())}
         />
-        <Btn title="+" icon={ChevronRight} on={() => move(1)} />
+        <Btn
+          title={l("다음 달", "Next month")}
+          icon={ChevronRight}
+          on={() => move(1)}
+        />
         <button className="pink" onClick={() => set(day())}>
           {l("오늘", "Today")}
         </button>
@@ -546,13 +566,19 @@ function Calendar({ dd = false }: { dd?: boolean }) {
               <small key={i}>{c}</small>
             ))}
           {Array.from({ length: 42 }, (_, i) => {
-            const v = plus(start, i);
+            const v = plus(start, i),
+              holiday = holidays.get(v);
+            const name = holiday && l(...holiday.name);
             return (
               <button
                 key={v}
+                title={name}
+                aria-label={name ? v + " " + name : v}
+                aria-pressed={v === date}
                 className={
                   (v === date ? "sel " : "") +
                   (v.slice(0, 7) !== month.slice(0, 7) ? "dim " : "") +
+                  (holiday ? "holiday " : "") +
                   (s.events.some((e) => v === e.date) ||
                   s.tasks.some((t) => occurs(t, v))
                     ? "marked"
@@ -560,10 +586,17 @@ function Calendar({ dd = false }: { dd?: boolean }) {
                 }
                 onClick={() => set(v)}
               >
-                {+v.slice(-2)}
+                <span>{+v.slice(-2)}</span>
+                {holiday && <small>{l(...holiday.short)}</small>}
               </button>
             );
           })}
+        </div>
+      )}
+      {selected && (
+        <div className="holiday-name" role="status">
+          <CalendarHeart size={15} aria-hidden />
+          {l(...selected.name)}
         </div>
       )}
       <form
