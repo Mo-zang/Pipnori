@@ -128,6 +128,7 @@ async function test() {
   await home.locator("textarea").blur();
   await home.mouse.move(2, 3);
   await wait(450);
+  await home.getByText("다꾸펫", { exact: true }).waitFor();
   await home.screenshot({ path: out + "/screen.png", omitBackground: true });
   await home.evaluate(() => window.pip.call("prefs", { pause: false }));
   await stats();
@@ -208,7 +209,7 @@ async function test() {
         grid.parentElement.scrollHeight <= grid.parentElement.clientHeight + 1
       ), "Calendar controls should fit before adding events");
       await w.mouse.move(2, 3);
-      await w.screenshot({ path: out + "/calendar.png", omitBackground: true });
+      await w.screenshot({ path: join(profile, "calendar.png"), omitBackground: true });
       await w.getByTitle("다음 달").click();
       await w.locator('.month button[aria-label="2027-03-01 삼일절"]').waitFor();
       await w.getByTitle("이전 달").click();
@@ -218,7 +219,8 @@ async function test() {
       await w.getByText("가족 식사", { exact: true }).waitFor();
       await w.evaluate(() => window.pip.call("prefs", { dark: true, lang: "en" }));
       await w.locator('main[data-theme="dark"] .month button[title="Seollal"]').waitFor();
-      await w.screenshot({ path: out + "/calendar-dark.png", omitBackground: true });
+      await home.getByText("DakkuPet", { exact: true }).waitFor();
+      await w.screenshot({ path: join(profile, "calendar-dark.png"), omitBackground: true });
       await w.evaluate(() => window.pip.call("prefs", { dark: false, lang: "ko" }));
       await w.getByTitle("이전 달").waitFor();
       console.log("Calendar: holiday, event, navigation and English dark theme passed");

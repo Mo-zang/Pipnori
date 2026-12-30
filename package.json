@@ -1,17 +1,18 @@
 {
-  "name": "pipnori",
-  "productName": "Pipnori",
-  "version": "0.1.1",
+  "name": "dakkupet",
+  "productName": "DakkuPet",
+  "version": "0.2.0",
   "private": true,
-  "author": "Pipnori contributors",
+  "author": "DakkuPet contributors",
   "license": "MIT",
   "description": "A tiny offline desk companion and personal planner",
   "main": "dist/main.cjs",
   "overrides": {
     "plist": "5.0.1",
-    "tar": "8.1.12",
-    "app-builder-lib": {"minimatch":"11.0.21","semver":"7.8.6"},
-    "@electron/universal": {"minimatch":"11.0.21"}
+    "tar": "8.2.3",
+    "minimatch@^11": "11.0.31",
+    "app-builder-lib": {"minimatch":"11.0.31","semver":"7.8.6"},
+    "@electron/universal": {"minimatch":"11.0.31"}
   },
   "scripts": {
     "art": "node scripts/art.mjs",

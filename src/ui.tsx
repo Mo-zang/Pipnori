@@ -101,7 +101,7 @@ function Desk({ data }: { data: any }) {
             ))}
           </div>
           <strong>
-            <Sprout className="sprout" size={21} /> {home ? "Pipnori" : t(k)}{" "}
+            <Sprout className="sprout" size={21} /> {home ? l("다꾸펫", "DakkuPet") : t(k)}{" "}
             <Sparkles className="lemon" size={16} />
           </strong>
           <div className="line">

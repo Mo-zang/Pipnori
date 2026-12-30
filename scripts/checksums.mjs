@@ -7,11 +7,11 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 const dir = process.argv[2] || "release",
-  version = JSON.parse(readFileSync("package.json")).version;
+  { productName, version } = JSON.parse(readFileSync("package.json"));
 const files = readdirSync(dir)
   .filter(
     (name) =>
-      name.startsWith("Pipnori-" + version + "-") &&
+      name.startsWith(productName + "-" + version + "-") &&
       /-(?:win-x64\.(?:zip|exe)|mac-(?:arm64|x64|universal)\.(?:zip|dmg))$/.test(
         name,
       ),

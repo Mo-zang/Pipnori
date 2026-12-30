@@ -11,6 +11,7 @@ export function startup(enabled: boolean) {
       openAtLogin: enabled,
       path: portable,
       args: [],
+      // Preserve the original Run entry when replacing the portable EXE.
       name: "Pipnori",
     });
   else app.setLoginItemSettings({ openAtLogin: enabled });

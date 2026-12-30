@@ -670,7 +670,7 @@ export function Preferences({
         <button onClick={() => call("open", "help")}>{t("help")}</button>
       </div>
       <h3>
-        Pipnori {info.version} · {info.os}
+        DakkuPet {info.version} · {info.os}
       </h3>
       <div className="line wrap">
         <button

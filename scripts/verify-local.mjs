@@ -8,13 +8,13 @@ import {
   statSync,
 } from "node:fs";
 import { join } from "node:path";
-const version = JSON.parse(readFileSync("package.json")).version;
-const base = "Pipnori-" + version + "-";
+const { productName, version } = JSON.parse(readFileSync("package.json"));
+const base = productName + "-" + version + "-";
 for (const arch of ["arm64", "x64", "universal"]) {
   const bundle = join(
     "release",
     arch === "x64" ? "mac" : "mac-" + arch,
-    "Pipnori.app",
+    productName + ".app",
   );
   execFileSync("codesign", ["--verify", "--deep", "--strict", bundle]);
   execFileSync(

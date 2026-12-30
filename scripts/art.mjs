@@ -76,7 +76,7 @@ ${sleep ? oval(145, 76 - 9 * k, 8 + 3 * k, 8 + 3 * k, "#e4f6fd", 3) + oval(159, 
 const pet = {
   id: "pip",
   name: "Pip",
-  author: "Pipnori",
+  author: "DakkuPet",
   license: "CC0-1.0",
   info: "A pocket sprout",
   size: 136,

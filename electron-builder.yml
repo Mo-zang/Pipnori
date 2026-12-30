@@ -1,5 +1,5 @@
 appId: kr.mo-zang.etc.pipnori
-productName: Pipnori
+productName: DakkuPet
 electronVersion: 45.8.2
 directories:
   app: dist
@@ -15,12 +15,12 @@ mac:
   mergeASARs: false
   category: public.app-category.productivity
   icon: art/icon.png
-  artifactName: Pipnori-${version}-mac-${arch}.${ext}
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
   target: [dmg, zip]
 win:
   icon: art/icon.ico
   target: [portable, zip]
-  artifactName: Pipnori-${version}-win-${arch}.${ext}
+  artifactName: ${productName}-${version}-win-${arch}.${ext}
   requestedExecutionLevel: asInvoker
 portable:
   requestExecutionLevel: user

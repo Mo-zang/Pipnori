@@ -41,8 +41,9 @@ import { MB, MAX, unpack } from "./pack";
 import { onMac, startup, primaryArea, platform } from "./platform";
 import { z } from "zod";
 import { label } from "./words";
-app.setName("Pipnori");
+app.setName("DakkuPet");
 const test = !app.isPackaged && process.env.PIP_TEST;
+// The old folder is also the single-instance lock and Windows consent location.
 const profile = test || path.join(app.getPath("appData"), "Pipnori");
 fs.mkdirSync(profile, { recursive: true, mode: 0o700 });
 app.setPath("userData", profile);
@@ -53,7 +54,7 @@ else
     .then(boot)
     .catch(() => {
       dialog.showErrorBox(
-        "Pipnori",
+        "DakkuPet",
         "데이터를 열지 못했어요. 기존 데이터를 보존하고 종료합니다. / Could not open local data.",
       );
       app.quit();
@@ -393,7 +394,7 @@ function timer() {
   celebrate("celebrate");
   if (Notification.isSupported())
     new Notification({
-      title: "Pipnori",
+      title: "DakkuPet",
       body: t.rest
         ? msg("휴식 끝!", "Break over!")
         : msg("집중 완료! 잠시 쉬어요.", "Great work! Time for a break."),
@@ -706,7 +707,7 @@ async function request(w: BrowserWindow, key: string, op: string, v: any) {
       throw Error();
     case "savePrefs": {
       const { filePath } = await dialog.showSaveDialog(w, {
-        defaultPath: "Pipnori-settings.json",
+        defaultPath: "DakkuPet-settings.json",
         filters: [{ name: "JSON", extensions: ["json"] }],
       });
       if (filePath)
@@ -756,9 +757,9 @@ async function request(w: BrowserWindow, key: string, op: string, v: any) {
               pets: v === "all" ? state.pets : [findPet(v)],
             };
       const { filePath } = await dialog.showSaveDialog(w, {
-        defaultPath: v === "backup" ? "Pipnori-backup.zip" : "friends.pip",
+        defaultPath: v === "backup" ? "DakkuPet-backup.zip" : "friends.pip",
         filters: [
-          { name: "Pipnori", extensions: [v === "backup" ? "zip" : "pip"] },
+          { name: "DakkuPet", extensions: [v === "backup" ? "zip" : "pip"] },
         ],
       });
       if (filePath) store.export(filePath, data);
@@ -770,7 +771,7 @@ async function request(w: BrowserWindow, key: string, op: string, v: any) {
       try {
         const { filePaths } = await dialog.showOpenDialog(w, {
           properties: ["openFile"],
-          filters: [{ name: "Pipnori", extensions: ["zip", "pip"] }],
+          filters: [{ name: "DakkuPet", extensions: ["zip", "pip"] }],
         });
         if (!filePaths.length) return;
         const data = await unpack(bounded(filePaths[0]));
@@ -896,7 +897,7 @@ async function boot() {
       return await request(entry[1], entry[0], op, v);
     } catch (err) {
       log(err);
-      throw Error("Pipnori: invalid input or operation unavailable");
+      throw Error("DakkuPet: invalid input or operation unavailable");
     }
   });
   tray = new Tray(
@@ -904,7 +905,7 @@ async function boot() {
       .createFromPath(path.join(__dirname, "art/tray.png"))
       .resize({ width: platform.tray }),
   );
-  tray.setToolTip("Pipnori");
+  tray.setToolTip("DakkuPet");
   tray.on("click", () => {
     if (!onMac) open();
   });
@@ -921,10 +922,10 @@ async function boot() {
   ) {
     const { response } = await dialog.showMessageBox({
       type: "question",
-      title: "Pipnori",
+      title: "DakkuPet",
       message: msg(
-        "Windows에 로그인할 때 Pipnori를 함께 열까요?",
-        "Open Pipnori when you sign in to Windows?",
+        "Windows에 로그인할 때 다꾸펫를 함께 열까요?",
+        "Open DakkuPet when you sign in to Windows?",
       ),
       detail: msg(
         "나중에 설정에서 바꿀 수 있어요. 무설치 파일은 먼저 보관할 폴더로 옮겨 주세요.",
@@ -946,7 +947,7 @@ async function boot() {
     } catch (err) {
       log(err);
       dialog.showErrorBox(
-        "Pipnori",
+        "DakkuPet",
         msg(
           "등록하지 못했어요. 설정에서 다시 시도해 주세요.",
           "Could not enable startup. Retry in Settings.",
@@ -982,7 +983,7 @@ async function boot() {
           }) > 0
         )
           new Notification({
-            title: "Pipnori",
+            title: "DakkuPet",
             body:
               "v" +
               x.version +

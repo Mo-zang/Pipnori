@@ -108,6 +108,7 @@ function walk(dir) {
     }
   }
 }
-if (existsSync("release")) walk("release");
+const output = process.argv.find((arg) => arg.startsWith("--dir="))?.slice(6) || "release";
+if (existsSync(output)) walk(output);
 if (!bundles) throw Error("No packaged application found");
 console.log("Checked files:", count, "app archives:", bundles);
