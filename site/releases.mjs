@@ -13,7 +13,8 @@ export function formatRelease(r) {
     return null;
   const tag = r.tag_name,
     base = repo + "/releases/download/" + tag + "/",
-    prefix = "Pipnori-" + tag.slice(1) + "-";
+    brand = /^v0\.1\./.test(tag) ? "Pipnori" : "DakkuPet",
+    prefix = brand + "-" + tag.slice(1) + "-";
   const assets = [];
   for (const a of r.assets) {
     if (
@@ -70,7 +71,7 @@ export function cache(dir, get = fetch) {
         "https://api.github.com/repos/Mo-zang/Pipnori/releases?per_page=30",
         {
           headers: {
-            "User-Agent": "Pipnori-downloads",
+            "User-Agent": "DakkuPet-downloads",
             Accept: "application/vnd.github+json",
           },
           redirect: "error",

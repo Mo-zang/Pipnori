@@ -1,4 +1,4 @@
-# Pip • original art
+# Pip • original art for DakkuPet (formerly Pipnori)
 
 The Pipnori contributors dedicate their rights in Pip, the sprout mascot,
 its sprite sheets, generated icons, default.pip and motion.gif to the public

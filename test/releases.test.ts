@@ -20,6 +20,19 @@ const record = {
   published_at: "2026-12-22T00:00:00Z",
   assets: [item],
 };
+test("accept only the right product name for each release on the original repository", () => {
+  for (const [version, product] of [["0.1.1", "Pipnori"], ["0.2.0", "DakkuPet"], ["1.0.0", "DakkuPet"]]) {
+    for (const prefix of ["Pipnori", "DakkuPet", "Other"]) {
+      const name = prefix + "-" + version + "-mac-arm64.dmg";
+      const url = repo + "/releases/download/v" + version + "/" + name;
+      const release = (src: string) => formatRelease({
+        ...record, tag_name: "v" + version, assets: [{...item, name, browser_download_url: src}]
+      });
+      assert.equal(!!release(url), product === prefix);
+      assert.equal(release(url.replace("/Pipnori/", "/DakkuPet/")), null);
+    }
+  }
+});
 test("release allowlist, stale cache and channel separation", async () => {
   for (const bad of [
     { draft: true },

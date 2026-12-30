@@ -1,4 +1,10 @@
-# Pipnori
+# 다꾸펫 · DakkuPet
+
+[다운로드](https://etc.mo-zang.kr/#download) · [릴리스](https://github.com/Mo-zang/Pipnori/releases)
+
+내 최애와 함께 꾸미는 바탕화면 다이어리. 0.2.0부터 핍노리(Pipnori)가 다꾸펫으로 이름을 바꿨어요. 기본 친구는 그대로 핍(Pip)이에요.
+
+**이전 버전에서 옮기기:** 설정에서 전체 백업 ZIP을 따로 저장하고 로그인 시 실행을 사용 중이라면 먼저 꺼 주세요. 트레이나 메뉴 막대에서 완전 종료한 뒤 같은 사용자 계정으로 DakkuPet을 열고 메모·할 일·친구를 확인하세요. 로그인 시 실행은 새 앱에서 다시 켜세요. 기존 Pipnori 폴더를 지우거나 옮기지 마세요. 데이터 폴더와 .pip 형식은 그대로여서 일반적으로 복원이 필요 없어요.
 
 [English](README_EN.md) · [사용 설명서](site/public/manual.html) · [개발과 배포](CONTRIBUTING.md)
 
@@ -37,6 +43,6 @@
 ## 개발
 
 Node 22.22.3에서 `npm ci`, `npm start`. 로컬 사이트는 `npm run site` 후 루프백 4147번 포트입니다.
-Electron + TypeScript를 사용해 시스템 WebView 버전에 의존하지 않고 애니메이션 프레임을 디코딩합니다. 대신 창마다 Chromium 렌더러가 있어 저사양 환경에서는 친구 수를 줄이는 것을 권장합니다. 최대 8명까지 지원합니다. 다른 앱 창을 읽거나 촬영하지 않으며, 창 위 동작과 전체 화면 감지는 Pipnori 내부 창에 한합니다.
+Electron + TypeScript를 사용해 시스템 WebView 버전에 의존하지 않고 애니메이션 프레임을 디코딩합니다. 대신 창마다 Chromium 렌더러가 있어 저사양 환경에서는 친구 수를 줄이는 것을 권장합니다. 최대 8명까지 지원합니다. 다른 앱 창을 읽거나 촬영하지 않으며, 창 위 동작과 전체 화면 감지는 다꾸펫 내부 창에 한합니다.
 
 코드 [MIT](LICENSE) · 자체 제작 캐릭터 [CC0](ART-LICENSE.md) · [외부 리소스](THIRD_PARTY_NOTICES.md). 이름은 프로젝트명이며 등록상표 검토를 대신하지 않습니다.

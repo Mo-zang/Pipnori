@@ -61,5 +61,5 @@ const server = http.createServer(async (req, res) => {
 server.listen(
   4147,
   process.env.PIP_BIND === "container" ? "0.0.0.0" : "127.0.0.1",
-  () => console.log("Pipnori on port 4147"),
+  () => console.log("DakkuPet on port 4147"),
 );

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Pipnori is now DakkuPet (다꾸펫). Pip remains the original starter.
+- The app still uses the same local profile, app ID, backups and v1 .pip packs.
+- Keep the original GitHub update endpoint and both generations of downloads.
+
 ## 0.1.1
 
 - Show Korean public holidays, lunar festivals and substitute holidays offline.

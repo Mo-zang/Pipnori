@@ -1,5 +1,7 @@
 # Contributing
 
+DakkuPet retains the Pipnori app ID, profile, startup entry and GitHub repository for compatibility. Do not rename those keys or the .pip v1 format when updating public branding.
+
 Use Node 22.22.3, npm ci, then npm start. Keep the exact lockfile and inspect license changes. No private art or credentials. Keep OS integration in src/platform.ts, IPC validation in src/main.ts and src/model.ts, and rendering in the sandbox. Never enable nodeIntegration in a window.
 
 1. Run `npm run check`, `npm run lint`, `npm test`, `npm audit`, `npm run build` and `npm run smoke`. Smoke uses a temporary profile and actual GUI. Run `npm run smoke -- --screens` to refresh public screenshots using the public starter. Inspect them before committing. `npm run art` regenerates the original sprite sheets, app icons, demo GIF and .pip file.

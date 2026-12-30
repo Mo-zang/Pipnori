@@ -1,4 +1,8 @@
-# Pipnori
+# DakkuPet
+
+[Download](https://etc.mo-zang.kr/#download) · [Releases](https://github.com/Mo-zang/Pipnori/releases)
+
+Pipnori is now DakkuPet. Pip is still your starter friend. Back up from Settings, disable launch at login in the old version if enabled, and quit fully from the tray or menu bar. Open DakkuPet with the same OS account, check your desk and re-enable startup if desired. Keep the Pipnori data folder in place. Your notes, tasks, pets and .pip packs need no conversion.
 
 [한국어](README.md) · [Guide](site/public/manual.html) · [Developer notes](CONTRIBUTING.md)
 
